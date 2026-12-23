@@ -131,7 +131,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(identify(b"%PDF-1.7", "wrong.jpg").format, "pdf")
         self.assertEqual(identify(b"hello", "x.markdown").evidence, "extension")
         self.assertEqual(identify(b"hello", "x").format, "unknown")
-        self.assertEqual(identify(bytes.fromhex("d0cf11e0a1b11ae1"), "x.doc").format, "ole")
+        self.assertEqual(identify(bytes.fromhex("d0cf11e0a1b11ae1"), "x.doc").format, "doc")
         for member, format in [("word/document.xml", "docx"), ("xl/workbook.xml", "xlsx"), ("ppt/presentation.xml", "pptx")]:
             out = BytesIO()
             with zipfile.ZipFile(out, "w") as z:
@@ -140,7 +140,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(identify(out.getvalue()).format, format)
 
     def test_registry(self):
-        self.assertEqual(default_registry().formats(), ("bmp", "csv", "docx", "dot", "gif", "html", "jpeg", "js", "json", "log", "md", "mmd", "pdf", "png", "pptx", "py", "sh", "sql", "svg", "tex", "tiff", "tsv", "txt", "webp", "xlsx", "xml", "yaml"))
+        self.assertEqual(default_registry().formats(), ('bmp', 'csv', 'doc', 'docx', 'dot', 'eml', 'gif', 'html', 'jpeg', 'js', 'json', 'log', 'md', 'mmd', 'msg', 'odp', 'ods', 'odt', 'pdf', 'png', 'ppt', 'pptx', 'py', 'rtf', 'sh', 'sql', 'svg', 'tex', 'tiff', 'tsv', 'txt', 'webp', 'xls', 'xlsx', 'xml', 'yaml'))
         registry = Registry()
         adapter = default_registry().get("pdf")
         registry.register("pdf", adapter)

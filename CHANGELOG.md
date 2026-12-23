@@ -19,3 +19,8 @@
 - Add restricted SVG, DOT and Mermaid flowchart previews.
 - Add bounded parsing, safe graph generation, a render timeout and 16 synthetic tests.
 - Update format support, licence evidence, manual and acceptance instructions.
+
+## Phase 1H — candidate
+- Add OpenDocument, RTF, EML, XLS, DOC, PPT and MSG content preview adapters.
+- Add bounded ODF detection and OLE subtype extension hints.
+- Add 18 synthetic and converter-boundary tests. Real DOC/PPT converter and MSG image acceptance remain open.

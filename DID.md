@@ -29,3 +29,9 @@ Use the Python standard library and Pillow. Do not run an HTML browser, load use
 Owner: project maintainer. Status: candidate.
 
 Use PyMuPDF for a restricted SVG subset. Check elements and attributes, dimensions, depth and size before rendering. Do not permit external resources, stylesheets, scripts or entity declarations. Parse a restricted DOT syntax and generate new DOT with internal node IDs and approved attributes. Use the local Graphviz executable with a time limit and no shell. Use Graphviz for a limited Mermaid flowchart syntax because native Mermaid availability in the pinned image is not verified. Do not claim exact layout parity. Return `content_preview` fidelity. Full native Mermaid and complex SVG support remain future work.
+
+## ADR-005 — Extended document content previews (2026-12-23)
+
+Owner: project maintainer. Status: candidate.
+
+Use bounded ZIP/XML extraction for OpenDocument, a restricted RTF text parser, and the standard-library mail parser. Use xlrd for saved XLS cell values and olefile for root MSG subject, sender, recipient and plain body streams. Do not load attachments or execute source content. Use separate installed legacy converter programs for DOC and PPT. Use a private temporary file, capped subprocess output, a ten-second deadline and no shell. If an executable is absent, return `dependency_unavailable`. No exact legacy page layout is claimed. Use OLE filename hints only; they do not prove a subtype. Verify actual legacy converter and MSG support in the pinned image before acceptance.

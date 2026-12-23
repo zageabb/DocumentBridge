@@ -1,9 +1,9 @@
 # Development register
 
-Current focus: DEV-004, Phase 1G. Status: AWAITING_ACCEPTANCE.
+Current focus: DEV-005, Phase 1H. Status: AWAITING_ACCEPTANCE.
 Phase 1A–1D remains open for owner approval. Its documentation revision `7387c9f044c68fe4856e8d97122b84e25995db90` has a successful ForgeBridge status.
 Priority: high. Owner and acceptance owner: project maintainer.
-Branch: feature/phase-1g-diagrams (based on feature/phase-1f-text). No concurrent changes to other repositories.
+Branch: feature/phase-1h-extended (based on feature/phase-1g-diagrams). No concurrent changes to other repositories.
 
 | Work item | Implementation | Evidence |
 |---|---|---|
@@ -16,7 +16,7 @@ Local evidence: Python 3.12.16, PyMuPDF 1.26.6, Pillow 13.0.0. Command: `python 
 
 Approved CI plan candidate for the corrected image: `f8e8a4d0df0488af96306fcf97d2dc3f36df4b13`. The plan identity was recalculated from the six approved fields. Retain historical plan `370c7728821865f776928c4675500ce94a37304a` and its results. No package download during CI. Tests write only to temporary directories. Manual impact: docs/USER_MANUAL.md provides usage, formats, limits and errors.
 
-Next: legacy Office, OpenDocument and email, then batch, cache, CLI and integration. Full native Mermaid layout remains a future integration. See docs/ACCEPTANCE.md for acceptance gates.
+Next: batch, cache, CLI and integration, after the extended format acceptance gaps are closed. Full native Mermaid layout remains a future integration. See docs/ACCEPTANCE.md for acceptance gates.
 
 ## CI image correction (2026-12-23)
 
@@ -42,6 +42,14 @@ Manual impact: document supported types, encodings, prefix limits, and the diffe
 
 Owner and acceptance owner: project maintainer. Add restricted SVG, Graphviz DOT and Mermaid flowchart thumbnails. Use the existing PyMuPDF and Pillow libraries and the Graphviz `dot` program already installed in the approved image. No new Python dependency or CI plan. No private source or test data. Do not pass original DOT source to the program.
 
-Local evidence: 59 tests passed, including 16 new tests. A separate read-only copy passed 59 tests. AST parse of 10 Python files passed. Local Graphviz version: 2.42.4. The local environment does not have pytest. Exact-head ForgeBridge and independent acceptance remain necessary. No merge or deployment.
+Local evidence: 59 tests passed, including 16 new tests. A separate read-only copy passed 59 tests. AST parse of 10 Python files passed. Local Graphviz version: 2.42.4. The local environment does not have pytest. ForgeBridge confirms success for `db0c2c7a7fb6aa0dacf8ce9771b9bfcb02460f8c`. Separate independent acceptance was not reported. No merge or deployment.
 
 Native Mermaid JavaScript renderer availability is not verified in the pinned image. Use a limited flowchart parser and Graphviz layout, not a claimed native Mermaid rendering. Reject diagrams outside the supported subset. Review a published shared DiagramBridge capability before adding full native rendering. Update the manual, acceptance, architecture and licence register.
+
+## DEV-005 — Phase 1H (2026-12-23)
+
+Owner and acceptance owner: project maintainer. Add ODT, ODS, ODP, RTF, EML, XLS, DOC, PPT and MSG content previews. Add bounded ODF mimetype detection and use filename hints for OLE subtypes. Use standard-library ODF, RTF and mail extraction, xlrd for XLS, olefile for root MSG streams, and antiword and catppt for legacy text. The corrected image has xlrd, extract_msg and antiword; verify olefile and catppt availability. No container or CI configuration changes. No private material.
+
+Local evidence: 77 tests collected, 76 passed and one skipped because olefile is not installed locally. The synthetic MSG compound file was checked using xlrd's compound reader. DOC and PPT subprocess-boundary tests use controlled simulated converters; no real binary DOC/PPT rendering was verified locally. A read-only copy produced the same results. AST parse passed for 12 Python files. Require 77 passes without skips in the pinned image, check executables, and perform real DOC/PPT test fixture acceptance before merge. Record licence evidence for the actual image packages.
+
+Manual impact: document size limits, text-only fidelity, OLE hint semantics and converter requirements. Keep full legacy pagination, slide layout and rich Outlook content out of scope. Exact-head ForgeBridge and independent acceptance pending.

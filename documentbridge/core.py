@@ -12,6 +12,10 @@ import zipfile
 MAX_INPUT = 32 * 1024 * 1024
 MAX_EDGE = 2048
 MAX_PIXELS = 16_000_000
+OLE_SIGNATURE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+ODF_MIMES = {b"application/vnd.oasis.opendocument.text":"odt",
+             b"application/vnd.oasis.opendocument.spreadsheet":"ods",
+             b"application/vnd.oasis.opendocument.presentation":"odp"}
 
 
 class DocumentError(ValueError):
@@ -120,6 +124,12 @@ def identify(data: bytes, name: str = "") -> Detection:
                 if len(entries) > 4096:
                     raise DocumentError("container_too_large")
                 names = {entry.filename for entry in entries}
+                if "mimetype" in names and "content.xml" in names:
+                    entry = archive.getinfo("mimetype")
+                    if entry.file_size <= 128 and not entry.flag_bits & 1:
+                        kind = ODF_MIMES.get(archive.read(entry))
+                        if kind:
+                            return Detection(kind, "container")
                 if "[Content_Types].xml" in names:
                     kinds = [kind for member, kind in (
                         ("word/document.xml", "docx"),
@@ -129,14 +139,16 @@ def identify(data: bytes, name: str = "") -> Detection:
                     if len(kinds) == 1:
                         # Macro status cannot be verified from filenames alone.
                         return Detection(kinds[0], "container")
-        except (zipfile.BadZipFile, UnicodeError, ValueError) as exc:
+        except (zipfile.BadZipFile, UnicodeError, ValueError, RuntimeError, NotImplementedError) as exc:
             if isinstance(exc, DocumentError):
                 raise
             raise DocumentError("invalid_document") from None
         return Detection("zip", "signature")
-    if data.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
-        return Detection("ole", "signature")
     suffix = Path(name).suffix.lower().lstrip(".")
+    if data.startswith(OLE_SIGNATURE):
+        return Detection(suffix, "extension") if suffix in {"doc","xls","ppt","msg"} else Detection("ole", "signature")
+    if data.startswith(b"{\\rtf"):
+        return Detection("rtf", "signature")
     suffix = _ALIASES.get(suffix, suffix)
     return Detection(suffix, "extension") if suffix in _HINTS else Detection("unknown", "unknown")
 
