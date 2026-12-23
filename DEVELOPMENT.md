@@ -1,8 +1,9 @@
 # Development register
 
-Current focus: DEV-001, Phase 1A–1D. Status: AWAITING_ACCEPTANCE.
+Current focus: DEV-002, Phase 1E. Status: AWAITING_ACCEPTANCE.
+Phase 1A–1D remains open for owner approval. Its documentation revision `7387c9f044c68fe4856e8d97122b84e25995db90` has a successful ForgeBridge status.
 Priority: high. Owner and acceptance owner: project maintainer.
-Branch: feature/phase-1a-1d. No concurrent changes to other repositories.
+Branch: feature/phase-1e-office (based on feature/phase-1a-1d). No concurrent changes to other repositories.
 
 | Work item | Implementation | Evidence |
 |---|---|---|
@@ -15,8 +16,16 @@ Local evidence: Python 3.12.16, PyMuPDF 1.26.6, Pillow 13.0.0. Command: `python 
 
 Approved CI plan candidate for the corrected image: `f8e8a4d0df0488af96306fcf97d2dc3f36df4b13`. The plan identity was recalculated from the six approved fields. Retain historical plan `370c7728821865f776928c4675500ce94a37304a` and its results. No package download during CI. Tests write only to temporary directories. Manual impact: docs/USER_MANUAL.md provides usage, formats, limits and errors.
 
-Next: Office, Markdown, HTML, text and diagram adapters, then batch, cache, CLI and integration. Legacy and extended formats remain planned. See docs/ACCEPTANCE.md for acceptance gates.
+Next: Markdown, HTML, text and diagram adapters, then batch, cache, CLI and integration. Legacy and extended formats remain planned. See docs/ACCEPTANCE.md for acceptance gates.
 
 ## CI image correction (2026-12-23)
 
 The initial image configured root as its runtime user. ForgeBridge uses a private workspace and a rootless container with keep-id. The first managed run failed before test output. The corrected image restores the non-root runtime user from the base image. The operator reports ForgeBridge passed. GitHub confirms success for implementation commit `b9bb4235274c2bf2efa097c975a3a57e1c709a77` at 16:55:34 UTC, after the earlier failure at 16:38:40 UTC. The status does not show the execution plan identity or test count. The new image digest and plan are recorded in the CI manifest. No separate private-workspace acceptance transcript for image 1.1 was supplied. Record that evidence and the current revision's CI status before merge. Source code and test cases are unchanged by this correction.
+
+## DEV-002 — Phase 1E (2026-12-23)
+
+Owner and acceptance owner: project maintainer. Add independent DOCX, XLSX and PPTX preview functions behind the adapter registry. Use the libraries already installed in the corrected CI image. Do not change the CI plan or other applications. No private source or fixtures are included.
+
+Local tests: 28 passed with Python 3.12.16; AST checks passed for six Python files. The local environment does not have pytest. ForgeBridge and separate acceptance must run the approved pytest command at the exact PR head. No merge or deployment.
+
+Use `content_preview` fidelity. Do not label these results as exact Office pages. Update the user manual, library register, architecture, security and acceptance instructions. Review the licences before distribution.

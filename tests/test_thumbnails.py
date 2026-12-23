@@ -140,7 +140,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(identify(out.getvalue()).format, format)
 
     def test_registry(self):
-        self.assertEqual(default_registry().formats(), ("bmp", "gif", "jpeg", "pdf", "png", "tiff", "webp"))
+        self.assertEqual(default_registry().formats(), ("bmp", "docx", "gif", "jpeg", "pdf", "png", "pptx", "tiff", "webp", "xlsx"))
         registry = Registry()
         adapter = default_registry().get("pdf")
         registry.register("pdf", adapter)

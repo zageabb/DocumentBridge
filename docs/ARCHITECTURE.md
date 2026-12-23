@@ -9,9 +9,13 @@ flowchart TD
     C --> D[Adapter registry]
     D --> E[PDF adapter]
     D --> F[Raster adapter]
+    D --> I[Office content adapters]
+    I --> G
     E --> G[PNG result]
     F --> G
     G --> H[Optional new output file]
 ```
 
 Future adapters can register new format identifiers without changes to existing adapters. The caller can supply a registry. Adapter code is trusted Python code, not a plug-in sandbox.
+
+The Office adapter validates ZIP limits, selects a format-specific parser and draws a bounded RGB canvas with Pillow. It returns `content_preview` fidelity. It does not use an Office engine.

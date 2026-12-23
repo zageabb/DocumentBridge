@@ -11,3 +11,9 @@ Use PyMuPDF for PDF page rendering and Pillow for raster images. These libraries
 Prior application code and the shared registry were inspected as reference. The existing document extraction code returns text or reconstructs content; the diagram renderer uses a separate browser engine. No approved published shared thumbnail package was identified. No private source or data is included here. Reassess reuse when a reviewed package is available.
 
 No cache, batch interface, HTTP service or exact Office layout in this increment. Reassess the library licences before release or commercial integration.
+
+## ADR-002 — Modern Office content previews (2026-12-23)
+
+Owner: project maintainer. Status: candidate.
+
+Use python-docx for Word, openpyxl for Excel and python-pptx for PowerPoint. Use Pillow to draw a bounded preview. Do not use LibreOffice, calculate formulas, fetch external content or execute macros. Mark all three results as `content_preview`. Word pagination and Office theme rendering are not available. Excel uses a fixed preview range. Keep the basic PDF and raster adapters unchanged. Check package sizes and XML declarations before the Office parser reads a package.
