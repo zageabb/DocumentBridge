@@ -13,6 +13,8 @@ flowchart TD
     I --> G
     D --> J[Text content adapter]
     J --> G
+    D --> K[Diagram adapter]
+    K --> G
     E --> G[PNG result]
     F --> G
     G --> H[Optional new output file]
@@ -23,3 +25,5 @@ Future adapters can register new format identifiers without changes to existing 
 The Office adapter validates ZIP limits, selects a format-specific parser and draws a bounded RGB canvas with Pillow. It returns `content_preview` fidelity. It does not use an Office engine.
 
 The text adapter decodes a bounded prefix, creates text blocks from a limited semantic format, and draws the first canvas with Pillow. It does not use a browser or execute document content. It returns `content_preview` fidelity.
+
+The diagram adapter checks SVG elements and attributes before PyMuPDF rendering. For DOT and Mermaid flowcharts, it builds a bounded graph model and emits controlled DOT to the installed Graphviz program. It does not forward the original source to Graphviz. All three return `content_preview` fidelity.

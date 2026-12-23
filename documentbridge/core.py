@@ -88,9 +88,9 @@ _HINTS = {
     "doc", "docx", "xlsx", "xlsm", "xls", "ppt", "pptx",
     "odt", "ods", "odp", "rtf", "eml", "msg", "md", "html",
     "txt", "log", "csv", "tsv", "json", "xml", "yaml", "svg",
-    "mmd", "tex", "py", "js", "sql", "sh"
+    "mmd", "dot", "tex", "py", "js", "sql", "sh"
 }
-_ALIASES = {"markdown": "md", "htm": "html", "mermaid": "mmd", "yml": "yaml"}
+_ALIASES = {"markdown": "md", "htm": "html", "mermaid": "mmd", "yml": "yaml", "gv": "dot", "graphviz": "dot"}
 
 
 def identify(data: bytes, name: str = "") -> Detection:
