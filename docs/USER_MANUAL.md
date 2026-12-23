@@ -23,12 +23,25 @@ Catch `DocumentError` and inspect its `code`.
 |---|---|
 | input_unavailable / not_regular_file / empty_input | Select a readable, non-empty regular file. |
 | input_too_large / image_too_large / container_too_large | Use a smaller file. |
-| unsupported_format | Use a supported PDF or raster image. |
+| unsupported_format | Use a supported PDF, raster image or modern Office package. |
 | invalid_document / invalid_dimensions / empty_document | Check the file in a trusted viewer. |
 | password_required | Use an authorised, unlocked copy. |
 | invalid_width | Set an integer from 1 to 2048. |
 | output_exists | Select a new output path. |
 | output_unavailable / output_write_failed | Check the output directory and available space. |
+| dependency_unavailable | Use an approved environment with the necessary adapter dependencies. |
 | duplicate_or_invalid_format | Use a unique registry format name. |
 
-Office, HTML, text, diagrams, OCR, batch operations, caches and a command-line interface are not implemented in this release.
+HTML, text, diagrams, OCR, batch operations, caches and a command-line interface are not implemented in this release.
+
+## Office previews
+
+Office results have `content_preview` fidelity. They do not show exact pages. The maximum preview canvas is 1100 by 1400 pixels. The library reduces the image to the requested maximum width if necessary.
+
+| File | Preview | Limits |
+|---|---|---|
+| DOCX | Initial paragraphs, simple tables and embedded raster pictures | Stops at the first explicit page break or canvas limit. Does not reproduce Word pagination, headers, footers, complex layout or fonts. |
+| XLSX | First visible worksheet, A1:H18 | Uses saved cell values and basic solid RGB fills. Does not calculate formulas, use print settings or show charts. Unsaved formula results can be blank. |
+| PPTX | First slide | Uses position, simple text, solid RGB fills and raster pictures. Does not reproduce rotations, groups, themes, charts or all shapes. |
+
+Legacy DOC, XLS and PPT documents are not supported. The detector can identify an XLSM package as XLSX; macro-specific support is not tested. No macros run. No external links are loaded. Use PDF for a more accurate preview of an Office page.

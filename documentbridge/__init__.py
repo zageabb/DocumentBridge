@@ -4,6 +4,7 @@ from pathlib import Path
 from .core import Adapter, Detection, DocumentError, Registry, Thumbnail, MAX_EDGE
 from .core import detect, identify, read_source
 from .adapters import PDFAdapter, ImageAdapter
+from .office import OfficeAdapter
 
 __version__ = "0.1.0"
 
@@ -13,6 +14,8 @@ def default_registry() -> Registry:
     registry.register("pdf", PDFAdapter())
     for format in ("png", "jpeg", "gif", "bmp", "tiff", "webp"):
         registry.register(format, ImageAdapter())
+    for format in ("docx", "xlsx", "pptx"):
+        registry.register(format, OfficeAdapter())
     return registry
 
 

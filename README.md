@@ -1,10 +1,10 @@
 # DocumentBridge
 
-DocumentBridge makes PNG thumbnails from local files. It does not use LibreOffice or a network connection. Phase 1A–1D provides a Python library. The library does not have a web interface.
+DocumentBridge makes PNG thumbnails from local files. It does not use LibreOffice or a network connection. Phase 1A–1E provides a Python library. The library does not have a web interface.
 
 ## Use the library
 
-Install the package and its two dependencies in an approved Python environment. Python 3.10 or later is necessary.
+Install the package and its dependencies in an approved Python environment. Python 3.10 or later is necessary.
 
 ```bash
 python -m pip install .
@@ -27,6 +27,9 @@ Omit `output` to get PNG bytes in `result.png`. The library does not overwrite a
 | PDF | First page |
 | PNG, JPEG, BMP, WebP | Image |
 | GIF, TIFF | First frame |
+| DOCX | Approximate first-page content |
+| XLSX | First visible sheet, cells A1:H18 |
+| PPTX | Approximate first-slide content |
 | Other formats | Not available in this release |
 
 The detector can identify some additional file types. Detection does not mean that an adapter is available. See the [user manual](docs/USER_MANUAL.md) for limits and errors.
