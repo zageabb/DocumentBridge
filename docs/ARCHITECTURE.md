@@ -31,3 +31,18 @@ The text adapter decodes a bounded prefix, creates text blocks from a limited se
 The diagram adapter checks SVG elements and attributes before PyMuPDF rendering. For DOT and Mermaid flowcharts, it builds a bounded graph model and emits controlled DOT to the installed Graphviz program. It does not forward the original source to Graphviz. All three return `content_preview` fidelity.
 
 The extended adapter extracts text blocks from bounded packages, mail, RTF and legacy Office files. The legacy converters run with a private temporary input, capped output and time limit. The adapter reuses the controlled text canvas and returns `content_preview`.
+
+## Batch orchestration
+
+The batch interface accepts up to 1000 paths, checks the global arguments and uses one adapter registry. The index determines the output filename. The batch calls the existing `thumbnail` method for each source in order. On return, it discards the PNG bytes and keeps the output metadata. Individual document errors become failed items; memory exhaustion and interruptions propagate. No cache or persistent batch state is required.
+
+```mermaid
+flowchart TD
+    A[Document list] --> B[Check arguments]
+    B --> C[Next document]
+    C --> D[Single document thumbnail]
+    D --> E[Record result metadata]
+    E --> F{More documents?}
+    F -->|Yes| C
+    F -->|No| G[Batch result]
+```

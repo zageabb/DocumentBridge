@@ -34,9 +34,14 @@ Catch `DocumentError` and inspect its `code`.
 | render_timeout | Use a smaller document or simpler graph before a new attempt. |
 | unsupported_encoding | Save RTF as Windows-1252 or Unicode RTF. |
 | dependency_unavailable | Use an approved environment with the necessary adapter dependencies. |
+| invalid_batch / batch_too_large | Supply an iterable of at most 1000 document paths. |
+| invalid_source | Supply a non-empty string or Path for this item. |
+| invalid_registry | Supply a Registry instance or omit the registry. |
+| output_conflicts_source | Select a different output directory or source list. |
+| render_failed | Check the file and adapter in an isolated environment. |
 | duplicate_or_invalid_format | Use a unique registry format name. |
 
-OCR, batch operations, caches and a command-line interface are not implemented in this release.
+OCR, caches and a command-line interface are not implemented in this release.
 
 ## Office previews
 
@@ -113,3 +118,14 @@ All results have `content_preview` fidelity. The source size limit for these for
 | MSG | Subject, sender, recipient and root plain-text body properties. Requires olefile. Does not decode compressed RTF, HTML-only bodies or attachments. |
 
 DOC and PPT conversion is limited to compound documents on a POSIX system with the appropriate installed converter. Output is limited to 128 KiB and the converter has a ten-second timeout. Real DOC/PPT samples and MSG support in the pinned image require acceptance. The parser does not verify all subtype details, and older non-compound DOC/PPT files are not supported. Use PDF export for more accurate page or slide images.
+
+## Process a batch
+
+1. Create a private output directory.
+2. Import `thumbnail_batch` from `documentbridge`.
+3. Give it a list or iterable of up to 1000 local paths, an existing `output_dir`, and a maximum `width`.
+4. Check `result.succeeded`, `result.failed` and each item in `result.items`.
+
+The batch processes one item at a time. The order matches the input order. The output name is a six-digit index, a hyphen, up to 96 safe ASCII characters from the source basename, and `.png`. For example, `report.pdf` at index one becomes `000001-report.pdf.png`. Duplicate source names or repeated inputs get separate output names. An existing file is not overwritten. On a second run in the same directory, existing outputs return `output_exists`. The cache is not included in this phase.
+
+Each item has `index`, `source`, `output_path`, `state` (`passed` or `failed`), `format`, `width`, `height`, `fidelity`, `page` and `error_code`. Failed items can have a proposed output path; this does not mean that the file exists or is valid. If a write fails, a partial output can remain. Inspect it before a new attempt. Invalid source values have a null source and output path. Global errors raise `DocumentError`; individual errors appear in the result. Memory exhaustion and interrupts are not recovered. The batch does not retain image bytes. Call `result.as_dict()` to get JSON-compatible metadata. Store this metadata only in a private location because it contains local paths.

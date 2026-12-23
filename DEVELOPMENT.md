@@ -1,9 +1,9 @@
 # Development register
 
-Current focus: DEV-005, Phase 1H. Status: AWAITING_ACCEPTANCE.
+Current focus: DEV-006, Phase 2A. Status: AWAITING_ACCEPTANCE.
 Phase 1A–1D remains open for owner approval. Its documentation revision `7387c9f044c68fe4856e8d97122b84e25995db90` has a successful ForgeBridge status.
 Priority: high. Owner and acceptance owner: project maintainer.
-Branch: feature/phase-1h-extended (based on feature/phase-1g-diagrams). No concurrent changes to other repositories.
+Branch: feature/phase-2a-batch (based on feature/phase-1h-extended). No concurrent changes to other repositories.
 
 | Work item | Implementation | Evidence |
 |---|---|---|
@@ -16,7 +16,7 @@ Local evidence: Python 3.12.16, PyMuPDF 1.26.6, Pillow 13.0.0. Command: `python 
 
 Approved CI plan candidate for the corrected image: `f8e8a4d0df0488af96306fcf97d2dc3f36df4b13`. The plan identity was recalculated from the six approved fields. Retain historical plan `370c7728821865f776928c4675500ce94a37304a` and its results. No package download during CI. Tests write only to temporary directories. Manual impact: docs/USER_MANUAL.md provides usage, formats, limits and errors.
 
-Next: batch, cache, CLI and integration, after the extended format acceptance gaps are closed. Full native Mermaid layout remains a future integration. See docs/ACCEPTANCE.md for acceptance gates.
+Next: thumbnail cache and change detection, CLI and integration. Extended-format independent acceptance gaps remain open. Full native Mermaid layout remains a future integration. See docs/ACCEPTANCE.md for acceptance gates.
 
 ## CI image correction (2026-12-23)
 
@@ -52,4 +52,12 @@ Owner and acceptance owner: project maintainer. Add ODT, ODS, ODP, RTF, EML, XLS
 
 Local evidence: 77 tests collected, 76 passed and one skipped because olefile is not installed locally. The synthetic MSG compound file was checked using xlrd's compound reader. DOC and PPT subprocess-boundary tests use controlled simulated converters; no real binary DOC/PPT rendering was verified locally. A read-only copy produced the same results. AST parse passed for 12 Python files. Require 77 passes without skips in the pinned image, check executables, and perform real DOC/PPT test fixture acceptance before merge. Record licence evidence for the actual image packages.
 
-Manual impact: document size limits, text-only fidelity, OLE hint semantics and converter requirements. Keep full legacy pagination, slide layout and rich Outlook content out of scope. Exact-head ForgeBridge and independent acceptance pending.
+Manual impact: document size limits, text-only fidelity, OLE hint semantics and converter requirements. Keep full legacy pagination, slide layout and rich Outlook content out of scope. ForgeBridge confirms success for `2dca7f5e5a532a1143c0c755e40dc24642ab3a70`. No independent acceptance transcript was supplied. The published status does not identify individual tests or verify real DOC/PPT converters.
+
+## DEV-006 — Phase 2A (2026-12-23)
+
+Owner and acceptance owner: project maintainer. Add the `thumbnail_batch` API. Process at most 1000 inputs in order with one adapter registry and no parallel workers. Reuse the single-document API. Write only to an existing caller-selected directory, use unique indexed names and never overwrite files. Use immutable, JSON-compatible metadata results without retaining PNG bytes. Global argument errors stop before output; individual document errors do not stop the next document. Do not hide memory exhaustion or interrupts. No new dependencies, CI plan, private material or changes to other applications.
+
+Local evidence: 95 tests collected, 94 passed and one skipped because olefile is absent locally (inherited Phase 1H test). A separate read-only copy had the same result. AST parse passed for 14 Python files. All 18 new batch tests passed. Require exact-head ForgeBridge and independent acceptance in the pinned image with 95 passes and no skips. Real DOC/PPT converter acceptance remains open. No merge or deployment.
+
+Update the manual, architectural decision, security guidance and acceptance instructions. Phase 2B will add cache and change detection; this phase has no cache or persistent batch journal.

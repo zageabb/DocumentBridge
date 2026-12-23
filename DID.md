@@ -35,3 +35,9 @@ Use PyMuPDF for a restricted SVG subset. Check elements and attributes, dimensio
 Owner: project maintainer. Status: candidate.
 
 Use bounded ZIP/XML extraction for OpenDocument, a restricted RTF text parser, and the standard-library mail parser. Use xlrd for saved XLS cell values and olefile for root MSG subject, sender, recipient and plain body streams. Do not load attachments or execute source content. Use separate installed legacy converter programs for DOC and PPT. Use a private temporary file, capped subprocess output, a ten-second deadline and no shell. If an executable is absent, return `dependency_unavailable`. No exact legacy page layout is claimed. Use OLE filename hints only; they do not prove a subtype. Verify actual legacy converter and MSG support in the pinned image before acceptance.
+
+## ADR-006 — Bounded sequential batches (2026-12-23)
+
+Owner: project maintainer. Status: candidate.
+
+Use the existing one-document interface in a sequential batch. Limit requests to 1000 items and check global arguments before rendering. Use one registry for the batch. Generate names from the item index and a sanitized basename to separate documents with equal names. Use exclusive output creation and refuse an output that is also a requested source. Do not retain PNG bytes in the batch result. Return immutable metadata and stable individual error codes. A batch continues after a document error, but does not recover from memory exhaustion or an interrupt. No cache, parallel processing or persistent journal yet.
