@@ -29,10 +29,13 @@ Catch `DocumentError` and inspect its `code`.
 | invalid_width | Set an integer from 1 to 2048. |
 | output_exists | Select a new output path. |
 | output_unavailable / output_write_failed | Check the output directory and available space. |
+| unsupported_diagram | Use the documented diagram syntax, or export a PNG or PDF from a trusted renderer. |
+| diagram_too_large | Reduce the diagram size or number of elements. |
+| render_timeout | Simplify the graph before a new attempt. |
 | dependency_unavailable | Use an approved environment with the necessary adapter dependencies. |
 | duplicate_or_invalid_format | Use a unique registry format name. |
 
-Diagrams, OCR, batch operations, caches and a command-line interface are not implemented in this release.
+OCR, batch operations, caches and a command-line interface are not implemented in this release.
 
 ## Office previews
 
@@ -61,3 +64,33 @@ Text results have `content_preview` fidelity. The library draws one page on a ca
 | PY, JS, SQL, SH, TEX | Literal source. No code execution or TeX compilation. |
 
 Use UTF-8 (with or without a byte order mark) or UTF-16 with a byte order mark. Other encodings and binary control characters in the preview prefix return `invalid_document`. The renderer uses only the initial 128 KiB of input and limits line previews to 512 lines of 1024 characters. It stops at the first canvas limit. Content beyond these limits is not shown or validated. Complex layout, exact fonts, full Markdown syntax and exact browser appearance are not provided.
+
+## Diagram previews
+
+Diagram thumbnails have `content_preview` fidelity. The file limit for diagrams is 128 KiB. Use UTF-8 with or without a byte order mark. The graph limit is 64 nodes and 128 edges. The local `dot` program is necessary for DOT and Mermaid. Its render time limit is 10 seconds.
+
+| Format | Supported subset |
+|---|---|
+| SVG | Basic shapes, paths, text, groups, named or hex colours, approved transforms and simple attributes. Requires the SVG namespace and positive width/height or viewBox. Maximum 512 elements and nesting depth 24. |
+| DOT, GV, GRAPHVIZ | Graph or digraph, simple identifiers, individual edges, rankdir, plain labels and approved node shapes. No HTML labels, attributes other than those specified, chains or subgraphs. |
+| MMD, MERMAID | Basic graph/flowchart with TD, TB, BT, LR or RL direction, one node or one directed edge per line, box/round/diamond nodes and optional edge labels. |
+
+Example Mermaid input:
+
+```mermaid
+flowchart TD
+    A[Start] --> B{Check}
+    B -->|Yes| C[Done]
+```
+
+Example DOT input:
+
+```dot
+digraph Example {
+    rankdir=LR;
+    A [label="Start", shape=box];
+    A -> B [label="Next"];
+}
+```
+
+Mermaid uses Graphviz layout. It does not use the native Mermaid engine. Sequence, class and other diagram types, style directives, chained edges and subgraphs are not supported. SVG scripts, images, external resources, user CSS, filters, gradients, and unknown attributes are not supported. Export a PNG or PDF from a trusted application for these cases. The adapter returns an error for unsupported syntax instead of silently dropping it.

@@ -23,3 +23,9 @@ Use python-docx for Word, openpyxl for Excel and python-pptx for PowerPoint. Use
 Owner: project maintainer. Status: candidate.
 
 Use the Python standard library and Pillow. Do not run an HTML browser, load user CSS, or resolve links. Read HTML text from basic block elements. Omit active and embedded content. Recognise a limited Markdown subset. Render XML and YAML as source text without parsing or resolving entities or tags. Use saved literal text for CSV and TSV. For small valid JSON documents, format the text with indentation. Use a fixed first-page canvas and return `content_preview` fidelity. Full browser and Markdown layout is not available. This choice does not add dependencies to the CI image.
+
+## ADR-004 — Restricted diagram previews (2026-12-23)
+
+Owner: project maintainer. Status: candidate.
+
+Use PyMuPDF for a restricted SVG subset. Check elements and attributes, dimensions, depth and size before rendering. Do not permit external resources, stylesheets, scripts or entity declarations. Parse a restricted DOT syntax and generate new DOT with internal node IDs and approved attributes. Use the local Graphviz executable with a time limit and no shell. Use Graphviz for a limited Mermaid flowchart syntax because native Mermaid availability in the pinned image is not verified. Do not claim exact layout parity. Return `content_preview` fidelity. Full native Mermaid and complex SVG support remain future work.

@@ -1,9 +1,9 @@
 # Development register
 
-Current focus: DEV-003, Phase 1F. Status: AWAITING_ACCEPTANCE.
+Current focus: DEV-004, Phase 1G. Status: AWAITING_ACCEPTANCE.
 Phase 1A–1D remains open for owner approval. Its documentation revision `7387c9f044c68fe4856e8d97122b84e25995db90` has a successful ForgeBridge status.
 Priority: high. Owner and acceptance owner: project maintainer.
-Branch: feature/phase-1f-text (based on feature/phase-1e-office). No concurrent changes to other repositories.
+Branch: feature/phase-1g-diagrams (based on feature/phase-1f-text). No concurrent changes to other repositories.
 
 | Work item | Implementation | Evidence |
 |---|---|---|
@@ -16,7 +16,7 @@ Local evidence: Python 3.12.16, PyMuPDF 1.26.6, Pillow 13.0.0. Command: `python 
 
 Approved CI plan candidate for the corrected image: `f8e8a4d0df0488af96306fcf97d2dc3f36df4b13`. The plan identity was recalculated from the six approved fields. Retain historical plan `370c7728821865f776928c4675500ce94a37304a` and its results. No package download during CI. Tests write only to temporary directories. Manual impact: docs/USER_MANUAL.md provides usage, formats, limits and errors.
 
-Next: SVG and diagram adapters, then batch, cache, CLI and integration. Legacy and extended formats remain planned. See docs/ACCEPTANCE.md for acceptance gates.
+Next: legacy Office, OpenDocument and email, then batch, cache, CLI and integration. Full native Mermaid layout remains a future integration. See docs/ACCEPTANCE.md for acceptance gates.
 
 ## CI image correction (2026-12-23)
 
@@ -34,6 +34,14 @@ Use `content_preview` fidelity. Do not label these results as exact Office pages
 
 Owner and acceptance owner: project maintainer. Add Markdown, HTML, plain text, delimited text, structured text and source-code previews. Use Python standard-library parsing and the existing Pillow dependency. No new dependency, CI plan, private source or external network access. Do not execute source content.
 
-Local evidence: 43 tests passed, including 15 new tests. Eight Python files passed AST parse. A separate read-only copy passed 43 tests. The local environment does not have pytest. Exact-head ForgeBridge and independent acceptance remain necessary. No merge or deployment.
+Local evidence: 43 tests passed, including 15 new tests. Eight Python files passed AST parse. A separate read-only copy passed 43 tests. The local environment does not have pytest. ForgeBridge confirms success for `ea57889abb218ebbb5a5b7befe5c58239b2c232d`. The operator reports independent acceptance passed. No separate transcript was supplied. No merge or deployment.
 
 Manual impact: document supported types, encodings, prefix limits, and the difference between content previews and exact browser rendering. Phase 1G will add diagram rendering.
+
+## DEV-004 — Phase 1G (2026-12-23)
+
+Owner and acceptance owner: project maintainer. Add restricted SVG, Graphviz DOT and Mermaid flowchart thumbnails. Use the existing PyMuPDF and Pillow libraries and the Graphviz `dot` program already installed in the approved image. No new Python dependency or CI plan. No private source or test data. Do not pass original DOT source to the program.
+
+Local evidence: 59 tests passed, including 16 new tests. A separate read-only copy passed 59 tests. AST parse of 10 Python files passed. Local Graphviz version: 2.42.4. The local environment does not have pytest. Exact-head ForgeBridge and independent acceptance remain necessary. No merge or deployment.
+
+Native Mermaid JavaScript renderer availability is not verified in the pinned image. Use a limited flowchart parser and Graphviz layout, not a claimed native Mermaid rendering. Reject diagrams outside the supported subset. Review a published shared DiagramBridge capability before adding full native rendering. Update the manual, acceptance, architecture and licence register.

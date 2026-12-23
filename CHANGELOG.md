@@ -14,3 +14,8 @@
 - Add Markdown, HTML, TXT, LOG, CSV, TSV, JSON, XML, YAML and source-code thumbnails.
 - Add bounded decoding, controlled text rendering and 15 synthetic tests.
 - Update the manual and acceptance instructions. No new dependencies.
+
+## Phase 1G — candidate
+- Add restricted SVG, DOT and Mermaid flowchart previews.
+- Add bounded parsing, safe graph generation, a render timeout and 16 synthetic tests.
+- Update format support, licence evidence, manual and acceptance instructions.

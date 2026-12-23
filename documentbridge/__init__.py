@@ -5,6 +5,7 @@ from .core import Adapter, Detection, DocumentError, Registry, Thumbnail, MAX_ED
 from .core import detect, identify, read_source
 from .adapters import PDFAdapter, ImageAdapter
 from .office import OfficeAdapter
+from .diagrams import DiagramAdapter
 from .textpreview import TextAdapter, FORMATS as TEXT_FORMATS
 
 __version__ = "0.1.0"
@@ -19,6 +20,8 @@ def default_registry() -> Registry:
         registry.register(format, OfficeAdapter())
     for format in TEXT_FORMATS:
         registry.register(format, TextAdapter())
+    for format in ("svg", "mmd", "dot"):
+        registry.register(format, DiagramAdapter())
     return registry
 
 
