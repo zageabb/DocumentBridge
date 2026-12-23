@@ -98,7 +98,7 @@ class Tests(unittest.TestCase):
             ("bad.pdf", b"%PDF-1.7\n", "invalid_document"),
             ("fake.pdf", b"hello", "unsupported_format"),
             ("empty", b"", "empty_input"),
-            ("text.txt", b"hello", "unsupported_format"),
+            ("text.unknown", b"hello", "unsupported_format"),
         ]:
             with self.subTest(filename=filename):
                 path = self.root / filename
@@ -140,7 +140,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(identify(out.getvalue()).format, format)
 
     def test_registry(self):
-        self.assertEqual(default_registry().formats(), ("bmp", "docx", "gif", "jpeg", "pdf", "png", "pptx", "tiff", "webp", "xlsx"))
+        self.assertEqual(default_registry().formats(), ("bmp", "csv", "docx", "gif", "html", "jpeg", "js", "json", "log", "md", "pdf", "png", "pptx", "py", "sh", "sql", "tex", "tiff", "tsv", "txt", "webp", "xlsx", "xml", "yaml"))
         registry = Registry()
         adapter = default_registry().get("pdf")
         registry.register("pdf", adapter)

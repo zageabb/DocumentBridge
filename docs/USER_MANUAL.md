@@ -23,7 +23,7 @@ Catch `DocumentError` and inspect its `code`.
 |---|---|
 | input_unavailable / not_regular_file / empty_input | Select a readable, non-empty regular file. |
 | input_too_large / image_too_large / container_too_large | Use a smaller file. |
-| unsupported_format | Use a supported PDF, raster image or modern Office package. |
+| unsupported_format | Use a supported format from the format tables. |
 | invalid_document / invalid_dimensions / empty_document | Check the file in a trusted viewer. |
 | password_required | Use an authorised, unlocked copy. |
 | invalid_width | Set an integer from 1 to 2048. |
@@ -32,7 +32,7 @@ Catch `DocumentError` and inspect its `code`.
 | dependency_unavailable | Use an approved environment with the necessary adapter dependencies. |
 | duplicate_or_invalid_format | Use a unique registry format name. |
 
-HTML, text, diagrams, OCR, batch operations, caches and a command-line interface are not implemented in this release.
+Diagrams, OCR, batch operations, caches and a command-line interface are not implemented in this release.
 
 ## Office previews
 
@@ -45,3 +45,19 @@ Office results have `content_preview` fidelity. They do not show exact pages. Th
 | PPTX | First slide | Uses position, simple text, solid RGB fills and raster pictures. Does not reproduce rotations, groups, themes, charts or all shapes. |
 
 Legacy DOC, XLS and PPT documents are not supported. The detector can identify an XLSM package as XLSX; macro-specific support is not tested. No macros run. No external links are loaded. Use PDF for a more accurate preview of an Office page.
+
+## Text previews
+
+Text results have `content_preview` fidelity. The library draws one page on a canvas of 850 by 1100 pixels. It reduces the image to the requested maximum width. It does not make a browser screenshot.
+
+| File | Preview |
+|---|---|
+| MD, MARKDOWN | Basic headings, lists, quotes, code fences and link labels. Tables and raw HTML are shown as text. |
+| HTML, HTM | Text from basic HTML elements. No source CSS, images, active content or browser layout. |
+| TXT, LOG | Initial plain text. |
+| CSV, TSV | First 18 rows and up to 8 columns as delimited text. Cell text is limited to 120 characters. No formula evaluation. |
+| JSON | Indented source for small valid files (up to 8192 characters); otherwise, literal source. |
+| XML, YAML, YML | Literal source. No XML or YAML parsing. |
+| PY, JS, SQL, SH, TEX | Literal source. No code execution or TeX compilation. |
+
+Use UTF-8 (with or without a byte order mark) or UTF-16 with a byte order mark. Other encodings and binary control characters in the preview prefix return `invalid_document`. The renderer uses only the initial 128 KiB of input and limits line previews to 512 lines of 1024 characters. It stops at the first canvas limit. Content beyond these limits is not shown or validated. Complex layout, exact fonts, full Markdown syntax and exact browser appearance are not provided.

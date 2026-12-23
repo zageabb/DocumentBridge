@@ -8,7 +8,8 @@ Run these checks from a new checkout of the exact PR head. Use a separate accept
 4. Make a two-page PDF (different colours on each page), render it, and check the first-page PNG. Make a transparent image and check the resulting dimensions and transparency.
 5. Check that an existing output file remains unchanged, and that a locked PDF and an unsupported file return errors.
 6. For Phase 1E, check that a Word document with a page break, a workbook with a hidden first sheet, and a deck with two slides give the specified content previews. Check the `content_preview` fidelity, malformed packages and source preservation. Use the synthetic fixtures in `tests/test_office.py`. Expect 28 tests in total for this phase.
-7. Record the exact SHA, command, version inventory and results. Confirm the ForgeBridge status for the current PR head separately.
+7. For Phase 1F, check that Markdown headings and lists, basic HTML, CSV/TSV, JSON and source text produce a PNG with `content_preview` fidelity. Check that HTML with scripts or external references gives the same preview as the equivalent safe content. Check encoding and first-page limits, source preservation and non-overwrite. Use `tests/test_textpreview.py`. Expect 43 tests in total.
+8. Record the exact SHA, command, version inventory and results. Confirm the ForgeBridge status for the current PR head separately.
 
 The approved CI image must use the non-root runtime user that matches the ForgeBridge account. Keep the acceptance directory private (mode 700). Do not make it readable by other users to correct a container identity error.
 
