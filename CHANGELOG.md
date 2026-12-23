@@ -24,3 +24,8 @@
 - Add OpenDocument, RTF, EML, XLS, DOC, PPT and MSG content preview adapters.
 - Add bounded ODF detection and OLE subtype extension hints.
 - Add 18 synthetic and converter-boundary tests. Real DOC/PPT converter and MSG image acceptance remain open.
+
+## Phase 2A — candidate
+- Add bounded sequential batch rendering and immutable per-item results.
+- Add repeatable indexed names, no-overwrite behavior and JSON-compatible metadata.
+- Add 18 batch regression tests and update documentation.

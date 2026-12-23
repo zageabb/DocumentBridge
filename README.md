@@ -1,6 +1,6 @@
 # DocumentBridge
 
-DocumentBridge makes PNG thumbnails from local files. It does not use LibreOffice or a network connection. Phase 1A–1H provides a Python library. The library does not have a web interface.
+DocumentBridge makes PNG thumbnails from local files. It does not use LibreOffice or a network connection. Phase 1A–2A provides a Python library. The library does not have a web interface.
 
 ## Use the library
 
@@ -21,6 +21,24 @@ print(result.width, result.height, result.fidelity)
 ```
 
 Omit `output` to get PNG bytes in `result.png`. The library does not overwrite an existing file.
+
+## Process a list of documents
+
+Create the output directory before the batch. Each document gets a result, including a stable error code if it fails.
+
+```python
+from pathlib import Path
+from documentbridge import thumbnail_batch
+
+Path("thumbnails").mkdir(exist_ok=True)
+report = thumbnail_batch(["report.pdf", "budget.xlsx", "notes.md"],
+                         output_dir="thumbnails", width=400)
+print(report.succeeded, report.failed)
+for item in report.items:
+    print(item.source, item.output_path, item.state, item.error_code)
+```
+
+Output names use a six-digit item index and a sanitized source basename, with `.png` added. The batch has a maximum of 1000 documents and does not retain PNG bytes in its report. Use `report.as_dict()` for JSON-compatible metadata.
 
 | Format | Thumbnail |
 |---|---|

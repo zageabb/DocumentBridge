@@ -8,6 +8,7 @@ from .office import OfficeAdapter
 from .diagrams import DiagramAdapter
 from .extended import ExtendedAdapter
 from .textpreview import TextAdapter, FORMATS as TEXT_FORMATS
+from .batch import BatchItem, BatchResult, thumbnail_batch
 
 __version__ = "0.1.0"
 
@@ -56,4 +57,5 @@ def thumbnail(source: str | Path, *, width: int = 400,
 
 
 __all__ = ["Adapter", "Detection", "DocumentError", "Registry", "Thumbnail",
-           "default_registry", "detect", "identify", "thumbnail"]
+           "default_registry", "detect", "identify", "thumbnail",
+           "BatchItem", "BatchResult", "thumbnail_batch"]
