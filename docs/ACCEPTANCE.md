@@ -1,0 +1,26 @@
+# Independent acceptance
+
+Run these checks from a new checkout of the exact PR head. Use a separate acceptance directory. Do not run against production documents.
+
+1. Check that the Git SHA matches the PR head.
+2. Use the approved container image and run the tests with the same isolation as ForgeBridge. Do not install packages during the test.
+3. Check that all test cases pass and that the test checkout remains unchanged.
+4. Make a two-page PDF (different colours on each page), render it, and check the first-page PNG. Make a transparent image and check the resulting dimensions and transparency.
+5. Check that an existing output file remains unchanged, and that a locked PDF and an unsupported file return errors.
+6. Record the exact SHA, command, version inventory and results. Confirm the ForgeBridge status for the current PR head separately.
+
+Example independent execution from the acceptance checkout:
+
+```bash
+git rev-parse HEAD
+podman run --rm --pull=never --network=none --read-only \
+  --cap-drop=ALL --security-opt=no-new-privileges --userns=keep-id \
+  --pids-limit=128 --memory=512m --memory-swap=512m --cpus=1 \
+  --tmpfs /tmp:rw,nosuid,nodev,size=64m --workdir /workspace \
+  --mount "type=bind,src=$(pwd -P),dst=/workspace,readonly=true" \
+  localhost/documentbridge-ci@sha256:c3a3fb749b892e0c1fded39c061519a2abd0f58e9f9501d1e18356c8253469ea \
+  python3 -B -m pytest -v -p no:cacheprovider tests
+git status --short
+```
+
+No merge or deployment before independent acceptance and owner approval.

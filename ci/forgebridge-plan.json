@@ -1,0 +1,8 @@
+{
+  "image": "localhost/documentbridge-ci@sha256:c3a3fb749b892e0c1fded39c061519a2abd0f58e9f9501d1e18356c8253469ea",
+  "commands": [["python3", "-B", "-m", "pytest", "-v", "-p", "no:cacheprovider", "tests"]],
+  "memory_mb": 512,
+  "cpus": 1.0,
+  "timeout_seconds": 600,
+  "pids_limit": 128
+}
