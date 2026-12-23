@@ -1,0 +1,13 @@
+# Design intent and decisions
+
+## ADR-001 — Local library (2026-12-23)
+
+Owner: project maintainer. Status: candidate.
+
+Use Python adapters with a typed result and registry. Return a PNG in memory. Save only on request. Do not overwrite files. Do not use a document server or an Office rendering engine.
+
+Use PyMuPDF for PDF page rendering and Pillow for raster images. These libraries are available in the approved CI image. Keep them behind adapters. A PDF page render is not a guarantee of identical results across viewers and fonts. An image render can change size, colour mode or orientation.
+
+Prior application code and the shared registry were inspected as reference. The existing document extraction code returns text or reconstructs content; the diagram renderer uses a separate browser engine. No approved published shared thumbnail package was identified. No private source or data is included here. Reassess reuse when a reviewed package is available.
+
+No cache, batch interface, HTTP service or exact Office layout in this increment. Reassess the library licences before release or commercial integration.

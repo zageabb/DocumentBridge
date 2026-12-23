@@ -1,0 +1,34 @@
+# User manual
+
+## Make a thumbnail
+
+1. Import `thumbnail` from `documentbridge`.
+2. Give it the path to a local file.
+3. Set `width` to the maximum width in pixels (1 to 2048).
+4. Set `output` to a new file path, or omit it to get the PNG bytes.
+
+The maximum height is 2048 pixels. The library keeps the aspect ratio. It does not make a raster image larger. It can make a PDF page larger. For a GIF or TIFF, it uses only the first frame. For a JPEG, it uses the EXIF orientation. It removes source image metadata from the PNG. Colour management parity is not guaranteed.
+
+The source file must be a regular file, not larger than 32 MiB. The maximum raster image size is 16 million pixels. Use a private output directory. An output error during a write can leave an incomplete file; inspect and remove that file before a new attempt.
+
+## Detection
+
+The detector uses PDF and supported raster signatures before filename hints. It checks ZIP member names for Word, Excel and PowerPoint packages; this is not package validation and does not distinguish XLSM from XLSX. Legacy compound files are identified as OLE. Text and other known extensions are hints only. It does not open macros or execute document content.
+
+## Errors
+
+Catch `DocumentError` and inspect its `code`.
+
+| Code | Action |
+|---|---|
+| input_unavailable / not_regular_file / empty_input | Select a readable, non-empty regular file. |
+| input_too_large / image_too_large / container_too_large | Use a smaller file. |
+| unsupported_format | Use a supported PDF or raster image. |
+| invalid_document / invalid_dimensions / empty_document | Check the file in a trusted viewer. |
+| password_required | Use an authorised, unlocked copy. |
+| invalid_width | Set an integer from 1 to 2048. |
+| output_exists | Select a new output path. |
+| output_unavailable / output_write_failed | Check the output directory and available space. |
+| duplicate_or_invalid_format | Use a unique registry format name. |
+
+Office, HTML, text, diagrams, OCR, batch operations, caches and a command-line interface are not implemented in this release.
