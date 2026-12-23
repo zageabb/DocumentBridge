@@ -1,9 +1,9 @@
 # Development register
 
-Current focus: DEV-002, Phase 1E. Status: AWAITING_ACCEPTANCE.
+Current focus: DEV-003, Phase 1F. Status: AWAITING_ACCEPTANCE.
 Phase 1A–1D remains open for owner approval. Its documentation revision `7387c9f044c68fe4856e8d97122b84e25995db90` has a successful ForgeBridge status.
 Priority: high. Owner and acceptance owner: project maintainer.
-Branch: feature/phase-1e-office (based on feature/phase-1a-1d). No concurrent changes to other repositories.
+Branch: feature/phase-1f-text (based on feature/phase-1e-office). No concurrent changes to other repositories.
 
 | Work item | Implementation | Evidence |
 |---|---|---|
@@ -12,11 +12,11 @@ Branch: feature/phase-1e-office (based on feature/phase-1a-1d). No concurrent ch
 | 1C Format detection | Signature and archive/extension detection; registry | Regression tests |
 | 1D Thumbnail | First PDF page and first raster frame | Regression tests |
 
-Local evidence: Python 3.12.16, PyMuPDF 1.26.6, Pillow 13.0.0. Command: `python -B -m unittest discover -s tests -v`: 14 tests passed. AST parse of four source and test files passed. A separate read-only copy passed the same 14 tests. The approved plan digest was independently recalculated and matched. No pytest package in the development environment; the approved CI image contains it. Independent Ubuntu test: operator reported 14 tests passed after read access was set on the disposable acceptance checkout. Exact-head ForgeBridge status for the initial implementation changed from failure to success after the runtime user correction. The current documentation revision needs a new CI result. No merge, deployment or production change.
+Local evidence: Python 3.12.16, PyMuPDF 1.26.6, Pillow 13.0.0. Command: `python -B -m unittest discover -s tests -v`: 14 tests passed. AST parse of four source and test files passed. A separate read-only copy passed the same 14 tests. The approved plan digest was independently recalculated and matched. No pytest package in the development environment; the approved CI image contains it. Independent Ubuntu test: operator reported 14 tests passed after read access was set on the disposable acceptance checkout. Exact-head ForgeBridge status for the initial implementation changed from failure to success after the runtime user correction. The documentation revision subsequently passed ForgeBridge. No merge, deployment or production change.
 
 Approved CI plan candidate for the corrected image: `f8e8a4d0df0488af96306fcf97d2dc3f36df4b13`. The plan identity was recalculated from the six approved fields. Retain historical plan `370c7728821865f776928c4675500ce94a37304a` and its results. No package download during CI. Tests write only to temporary directories. Manual impact: docs/USER_MANUAL.md provides usage, formats, limits and errors.
 
-Next: Markdown, HTML, text and diagram adapters, then batch, cache, CLI and integration. Legacy and extended formats remain planned. See docs/ACCEPTANCE.md for acceptance gates.
+Next: SVG and diagram adapters, then batch, cache, CLI and integration. Legacy and extended formats remain planned. See docs/ACCEPTANCE.md for acceptance gates.
 
 ## CI image correction (2026-12-23)
 
@@ -26,6 +26,14 @@ The initial image configured root as its runtime user. ForgeBridge uses a privat
 
 Owner and acceptance owner: project maintainer. Add independent DOCX, XLSX and PPTX preview functions behind the adapter registry. Use the libraries already installed in the corrected CI image. Do not change the CI plan or other applications. No private source or fixtures are included.
 
-Local tests: 28 passed with Python 3.12.16; AST checks passed for six Python files. The local environment does not have pytest. ForgeBridge and separate acceptance must run the approved pytest command at the exact PR head. No merge or deployment.
+Local tests: 28 passed with Python 3.12.16; AST checks passed for six Python files. The local environment does not have pytest. ForgeBridge confirms success for `02a5c31a407459fc1e8a12d05d7f4eacd2786013`. The operator reports independent acceptance passed. No separate transcript was supplied. No merge or deployment.
 
 Use `content_preview` fidelity. Do not label these results as exact Office pages. Update the user manual, library register, architecture, security and acceptance instructions. Review the licences before distribution.
+
+## DEV-003 — Phase 1F (2026-12-23)
+
+Owner and acceptance owner: project maintainer. Add Markdown, HTML, plain text, delimited text, structured text and source-code previews. Use Python standard-library parsing and the existing Pillow dependency. No new dependency, CI plan, private source or external network access. Do not execute source content.
+
+Local evidence: 43 tests passed, including 15 new tests. Eight Python files passed AST parse. A separate read-only copy passed 43 tests. The local environment does not have pytest. Exact-head ForgeBridge and independent acceptance remain necessary. No merge or deployment.
+
+Manual impact: document supported types, encodings, prefix limits, and the difference between content previews and exact browser rendering. Phase 1G will add diagram rendering.

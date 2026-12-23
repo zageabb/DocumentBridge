@@ -9,3 +9,8 @@
 - Add approximate DOCX, XLSX and PPTX thumbnails with `content_preview` fidelity.
 - Add bounded Office package checks and 14 synthetic regression tests.
 - Update the manual, architecture and acceptance instructions.
+
+## Phase 1F — candidate
+- Add Markdown, HTML, TXT, LOG, CSV, TSV, JSON, XML, YAML and source-code thumbnails.
+- Add bounded decoding, controlled text rendering and 15 synthetic tests.
+- Update the manual and acceptance instructions. No new dependencies.

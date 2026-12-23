@@ -17,3 +17,9 @@ No cache, batch interface, HTTP service or exact Office layout in this increment
 Owner: project maintainer. Status: candidate.
 
 Use python-docx for Word, openpyxl for Excel and python-pptx for PowerPoint. Use Pillow to draw a bounded preview. Do not use LibreOffice, calculate formulas, fetch external content or execute macros. Mark all three results as `content_preview`. Word pagination and Office theme rendering are not available. Excel uses a fixed preview range. Keep the basic PDF and raster adapters unchanged. Check package sizes and XML declarations before the Office parser reads a package.
+
+## ADR-003 — Controlled semantic text previews (2026-12-23)
+
+Owner: project maintainer. Status: candidate.
+
+Use the Python standard library and Pillow. Do not run an HTML browser, load user CSS, or resolve links. Read HTML text from basic block elements. Omit active and embedded content. Recognise a limited Markdown subset. Render XML and YAML as source text without parsing or resolving entities or tags. Use saved literal text for CSV and TSV. For small valid JSON documents, format the text with indentation. Use a fixed first-page canvas and return `content_preview` fidelity. Full browser and Markdown layout is not available. This choice does not add dependencies to the CI image.
